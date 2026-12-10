@@ -12,4 +12,4 @@ class ChampionResponse(ORMResponseModel):
     """Public API response model representing champion details."""
 
     id: int = Field(description="Unique identifier for the champion")
-    name: str = Field(description="Name of the champion", example="Rammus")
+    name: str = Field(description="Name of the champion", examples="Rammus")

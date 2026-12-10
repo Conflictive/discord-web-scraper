@@ -9,7 +9,7 @@ from src.schemas.base import ORMResponseModel
 
 
 class SkinResponse(ORMResponseModel):
-    """Public API response model representing skin details."""
+    """API response model representing skin details."""
 
     id: int = Field(description="Unique identifier for the skin")
-    name: str = Field(description="Name of the skin", example="King Rammus")
+    name: str = Field(description="Name of the skin", examples="King Rammus")

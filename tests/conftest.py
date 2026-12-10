@@ -3,11 +3,13 @@ import urllib.parse
 
 import pytest_asyncio
 from dotenv import load_dotenv
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import create_async_engine
 
 import src.database.models as models
+from src.api.main import app
 from src.database.models import Base
-from src.database.session import AsyncSessionLocal
+from src.database.session import AsyncSessionLocal, get_db
 
 load_dotenv()
 
@@ -80,3 +82,22 @@ async def seed_user(db_session):
     await db_session.commit()
 
     return user
+
+
+@pytest_asyncio.fixture
+async def api_client(db_session):
+    """Provide an API client using the test database session."""
+
+    async def override_get_db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = override_get_db
+
+    try:
+        async with AsyncClient(
+            transport=ASGITransport(app=app),
+            base_url="http://test",
+        ) as client:
+            yield client
+    finally:
+        app.dependency_overrides.pop(get_db, None)
