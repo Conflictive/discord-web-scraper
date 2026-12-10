@@ -133,7 +133,7 @@ class Subscription(Base):
 
     # Foreign keys
     user_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("users.discord_id", ondelete="CASCADE"), nullable=False
+        BigInteger, ForeignKey("users.discord_id", ondelete="CASCADE"), nullable=False
     )
     skin_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("skins.id", ondelete="CASCADE"), nullable=False
@@ -171,7 +171,7 @@ class SkinSale(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
 
     skin_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("skins.id", ondelete="CASCADE"), nullable=False
+        Integer, ForeignKey("skins.id", ondelete="CASCADE"), nullable=False
     )
 
     # Pricing data

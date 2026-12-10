@@ -34,7 +34,7 @@ async def test_subscription_creation(db_session, seed_user, seed_skin):
 
 async def test_subscription_duplicates(db_session, seed_user, seed_skin):
     """Tests that duplicate subscriptions are not allowed and raises an error."""
-    subscription = await repo.create_subscription(
+    await repo.create_subscription(
         db_session, skin_id=seed_skin.id, user_id=seed_user.discord_id
     )
 
@@ -43,7 +43,7 @@ async def test_subscription_duplicates(db_session, seed_user, seed_skin):
     skin_id = seed_skin.id
 
     with pytest.raises(IntegrityError):
-        second_subscription = await repo.create_subscription(
+        await repo.create_subscription(
             db_session, skin_id=seed_skin.id, user_id=seed_user.discord_id
         )
 

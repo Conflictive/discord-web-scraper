@@ -25,3 +25,4 @@ async def create_subscription(
     await session.commit()
 
     return subscription
+

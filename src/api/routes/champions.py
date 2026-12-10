@@ -54,7 +54,7 @@ async def list_champion_skins(champion_name: str, db: AsyncSession = Depends(get
 
     if not result:
         raise HTTPException(
-            status=status.HTTP_404_NOT_FOUND,
+            status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Champion with name '{champion_name}' was not found",
         )
 

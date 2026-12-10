@@ -66,3 +66,20 @@ async def get_champion_skins(
     champion = result.scalars().first()
 
     return champion.name, [skin.name for skin in champion.skins]
+
+
+async def get_skin(session: AsyncSession, skin_id: int) -> models.Skin | None:
+    """Fetches the skin that matches the given ID.
+
+    Args:
+        session: Active request-scoped database session.
+        skin_id: Unique identifier for a skin.
+
+    Returns:
+        models.Skin object | None: The skin object if the id matches
+        or None if it does not exist.
+    """
+    statement = select(models.Skin).where(models.Skin.id == skin_id)
+
+    result = await session.execute(statement)
+    return result.scalar_one_or_none()
