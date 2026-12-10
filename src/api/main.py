@@ -8,11 +8,13 @@ from fastapi import FastAPI, status
 
 from src.api.routes.champions import router as champion_router
 from src.api.routes.skins import router as skin_router
+from src.api.routes.subscriptions import router as sub_router
 
 app = FastAPI(title="API")
 
 app.include_router(champion_router)
 app.include_router(skin_router)
+app.include_router(sub_router)
 
 
 @app.get(
